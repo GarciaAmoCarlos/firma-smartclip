@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<title>Tu firma de email | Smartclip Spain</title>
+<style>
+  /* Inter (SIL Open Font License 1.1), incrustada para no depender de servicios externos */
+  
+
+  /* Prism v4.2, tema ptv */
+  :root {
+    --superficie: #FFFFFF;
+    --superficie-suave: #F7F7F8;
+    --tinta: #1A1A1A;
+    --tinta-media: #4D4D4D;
+    --linea: #E7E7E9;
+    --borde-campo: #8A8A92;
+    --acento: #D81B60;
+    --sombra-caja: 0 14px 36px -8px rgba(155, 27, 70, 0.20);
+    --radio-s: 8px;
+    --radio-cuadro: 12px;
+    --radio-m: 16px;
+    --radio-pastilla: 999px;
+    --margen-x: 56px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--superficie);
+    color: var(--tinta);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--margen-x); }
+  @media (max-width: 720px) { :root { --margen-x: 20px; } }
+
+  /* Estilos de texto */
+  .etiqueta { font-size: 11px; line-height: 14px; letter-spacing: 1.6px; font-weight: 600; text-transform: uppercase; color: var(--tinta); }
+  .etiqueta.acento { color: var(--acento); }
+  h1 { font-size: 36px; line-height: 42px; font-weight: 700; letter-spacing: -0.01em; margin: 8px 0 8px; max-width: 760px; }
+  .subtitulo { font-size: 24px; line-height: 32px; font-weight: 400; margin: 0; max-width: 760px; }
+  h2.seccion { font-size: 28px; line-height: 34px; font-weight: 700; margin: 8px 0 8px; }
+  .titulo-tarjeta { font-size: 20px; line-height: 26px; font-weight: 400; margin: 0; }
+  .numero { font-size: 32px; line-height: 36px; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .cuerpo-s { font-size: 14px; line-height: 20px; color: var(--tinta-media); }
+  .ui {
+    display: inline-block; font-size: 14px; line-height: 20px; padding: 0 10px;
+    border: 1px solid var(--linea); border-radius: var(--radio-pastilla); background: var(--superficie);
+    color: var(--tinta); white-space: nowrap;
+  }
+  kbd {
+    display: inline-block; font: 600 13px/20px Inter, sans-serif; min-width: 28px; text-align: center;
+    padding: 0 8px; border: 1px solid var(--borde-campo); border-bottom-width: 2px; border-radius: 6px;
+    background: var(--superficie); color: var(--tinta);
+  }
+  svg.ico { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Caja */
+  .caja {
+    background: var(--superficie);
+    border: 1px solid var(--linea);
+    border-radius: var(--radio-m);
+    box-shadow: var(--sombra-caja);
+    padding: 24px;
+  }
+  .cuadro { background: var(--superficie-suave); border-radius: var(--radio-cuadro); padding: 16px; }
+
+  /* Cabecera */
+  .hero { padding: 44px 0 48px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .hero-top img { height: 30px; width: auto; display: block; }
+  .flujo {
+    display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 16px;
+    margin-top: 48px; padding: 0; list-style: none;
+  }
+  .flujo .caja { display: flex; flex-direction: column; gap: 8px; }
+  .flujo .sep { align-self: center; font-size: 28px; color: var(--tinta-media); }
+  @media (max-width: 860px) {
+    .flujo { grid-template-columns: 1fr; }
+    .flujo .sep { display: none; }
+  }
+
+  /* Constructor */
+  .constructor { display: grid; grid-template-columns: minmax(300px, 4fr) 6fr; gap: 24px; align-items: start; }
+  @media (max-width: 1000px) { .constructor { grid-template-columns: 1fr; } }
+  .cabecera-caja { margin-bottom: 24px; display: flex; flex-direction: column; gap: 6px; }
+
+  .campo { margin-bottom: 20px; }
+  .campo label { display: block; font-size: 15px; line-height: 20px; margin-bottom: 6px; }
+  .campo .opc { color: var(--tinta-media); }
+  .campo input {
+    width: 100%; font: 400 16px/22px Inter, sans-serif; color: var(--tinta);
+    padding: 12px 14px; border: 1px solid var(--borde-campo); border-radius: var(--radio-s);
+    background: var(--superficie); transition: border-color .15s, box-shadow .15s;
+  }
+  .campo input::placeholder { color: #8A8A92; }
+  .campo input:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px rgba(216, 27, 96, .18); }
+  .campo .ayuda { font-size: 14px; line-height: 20px; color: var(--tinta-media); margin-top: 6px; }
+  .campo .error { display: none; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; margin-top: 6px; color: var(--tinta); }
+  .campo.mal input { border: 2px solid var(--tinta); padding: 11px 13px; }
+  .campo.mal .error { display: flex; }
+
+  .hoja { background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio-s); padding: 24px; overflow-x: auto; }
+  #sig { background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; line-height: normal; }
+
+  .boton {
+    appearance: none; border: 0; width: 100%; margin-top: 24px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: #000; color: #fff; font: 600 16px/20px Inter, sans-serif;
+    padding: 16px 24px; border-radius: var(--radio-pastilla); cursor: pointer;
+    transition: background .15s, transform .1s;
+  }
+  .boton:hover { background: #2B2B2B; }
+  .boton:active { transform: scale(.99); }
+  .boton:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+  .estado { display: none; align-items: flex-start; gap: 8px; margin-top: 14px; font-size: 15px; line-height: 22px; }
+  .estado.visible { display: flex; }
+  .estado a { color: var(--tinta); }
+
+  details.it { margin-top: 20px; font-size: 14px; color: var(--tinta-media); }
+  details.it summary { cursor: pointer; }
+  details.it textarea {
+    width: 100%; height: 110px; margin-top: 10px; font: 11px/1.4 Consolas, Monaco, monospace; color: #444;
+    border: 1px solid var(--linea); border-radius: var(--radio-s); padding: 10px; background: var(--superficie-suave);
+  }
+  .boton-sec {
+    appearance: none; background: var(--superficie); color: var(--tinta); border: 1px solid var(--borde-campo);
+    font: 400 14px/20px Inter, sans-serif; padding: 6px 14px; border-radius: var(--radio-pastilla); cursor: pointer; margin-top: 8px;
+  }
+
+  /* Tutorial */
+  .tutorial { padding: 72px 0 0; }
+  .tutorial .intro { margin: 0 0 24px; max-width: 760px; }
+  .pestanas { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+  .pestana {
+    appearance: none; cursor: pointer; font: 400 15px/20px Inter, sans-serif;
+    padding: 10px 20px; border-radius: var(--radio-pastilla);
+    border: 1px solid var(--borde-campo); background: var(--superficie); color: var(--tinta);
+  }
+  .pestana[aria-selected="true"] { background: #000; border-color: #000; color: #fff; }
+  .pestana:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  .panel[hidden] { display: none; }
+  .aviso { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 20px; color: var(--tinta); margin: 0 0 24px; }
+
+  ol.pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 860px) { ol.pasos { grid-template-columns: 1fr; } }
+  /* Pasos con captura: una columna de 6 (870 px) para que se lean */
+  ol.pasos.una-columna { grid-template-columns: 1fr; max-width: 870px; margin: 0 auto; }
+  .paso { display: flex; flex-direction: column; text-align: center; padding: 24px 16px 16px; }
+  .paso .texto { padding: 0 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .paso .cuerpo-s { min-height: 40px; max-width: 460px; }
+  .paso .cuadro {
+    margin-top: 24px; flex: 1; display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 8px; min-height: 120px;
+  }
+  .paso .cuadro img { max-width: 100%; height: auto; display: block; border-radius: var(--radio-s); border: 1px solid var(--linea); }
+  .paso .cuadro .flecha { color: var(--tinta-media); font-size: 18px; }
+  .pendiente { font-size: 14px; color: var(--tinta-media); }
+  .mini { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .mini-etiqueta { color: var(--tinta-media); }
+  .mini .hoja { max-width: 100%; text-align: left; }
+  #sigMini { background: #fff; color: #000; font-family: Arial, Helvetica, sans-serif; line-height: normal; }
+
+  .faq { padding: 72px 0 0; }
+  .faq details { margin-bottom: 16px; padding: 20px 24px; }
+  .faq summary { cursor: pointer; font-size: 16px; line-height: 24px; }
+  .faq details p { margin: 10px 0 0; color: var(--tinta-media); font-size: 15px; line-height: 22px; }
+
+  footer { padding: 64px 0 40px; font-size: 12px; line-height: 17px; color: var(--tinta-media); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="etiqueta acento">Firma de email</div>
+        <h1>Tu firma de Smartclip, lista en un minuto</h1>
+        <p class="subtitulo">Escribe tus datos, copia la firma y pégala en Outlook.</p>
+      </div>
+      <img id="logoCabecera" alt="Smartclip">
+    </div>
+    <ol class="flujo">
+      <li class="caja"><span class="numero">1</span><span class="titulo-tarjeta">Rellena tus datos</span><span class="cuerpo-s">Nombre, cargo, teléfono y email.</span></li>
+      <li class="sep" aria-hidden="true">&rsaquo;</li>
+      <li class="caja"><span class="numero">2</span><span class="titulo-tarjeta">Copia tu firma</span><span class="cuerpo-s">Un clic en el botón negro.</span></li>
+      <li class="sep" aria-hidden="true">&rsaquo;</li>
+      <li class="caja"><span class="numero">3</span><span class="titulo-tarjeta">Pégala en Outlook</span><span class="cuerpo-s">Sigue los pasos con capturas.</span></li>
+    </ol>
+  </header>
+
+  <main>
+    <section class="constructor" aria-label="Crear la firma">
+      <form class="caja" id="form" novalidate autocomplete="on">
+        <div class="cabecera-caja">
+          <span class="etiqueta">Paso 1</span>
+          <h2 class="titulo-tarjeta">Tus datos</h2>
+        </div>
+        <div class="campo" data-key="name">
+          <label for="f-name">Nombre y apellidos</label>
+          <input id="f-name" name="name" type="text" placeholder="Nombre Apellidos" autocomplete="name" required aria-describedby="e-name">
+          <div class="error" id="e-name"><svg class="ico"><use href="#i-alerta"/></svg>Escribe tu nombre y apellidos.</div>
+        </div>
+        <div class="campo" data-key="title">
+          <label for="f-title">Cargo</label>
+          <input id="f-title" name="title" type="text" placeholder="Ej.: Account Manager" autocomplete="organization-title" required aria-describedby="e-title">
+          <div class="error" id="e-title"><svg class="ico"><use href="#i-alerta"/></svg>Escribe tu cargo.</div>
+        </div>
+        <div class="campo" data-key="phone">
+          <label for="f-phone">Teléfono <span class="opc">(opcional)</span></label>
+          <input id="f-phone" name="phone" type="tel" placeholder="+34 600 00 00 00" autocomplete="tel" aria-describedby="h-phone">
+          <div class="ayuda" id="h-phone">Si lo dejas vacío, no aparecerá en la firma.</div>
+        </div>
+        <div class="campo" data-key="email">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="text" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="nombre@smartclipspain.com" autocomplete="email" required aria-describedby="e-email">
+          <div class="error" id="e-email"><svg class="ico"><use href="#i-alerta"/></svg>Revisa el email: parece que no está completo.</div>
+        </div>
+      </form>
+
+      <div class="caja">
+        <div class="cabecera-caja">
+          <span class="etiqueta">Paso 2</span>
+          <h2 class="titulo-tarjeta">Así queda tu firma</h2>
+        </div>
+        <div class="cuadro"><div class="hoja"><div id="sig"></div></div></div>
+        <button class="boton" id="copyBtn" type="button"><svg class="ico"><use href="#i-copiar"/></svg><span>Copiar mi firma</span></button>
+        <div class="estado" id="status" role="status" aria-live="polite"></div>
+        <details class="it">
+          <summary>Para IT: código HTML de la firma</summary>
+          <textarea id="code" readonly aria-label="Código HTML de la firma"></textarea>
+          <button class="boton-sec" id="copyCode" type="button">Copiar código HTML</button>
+        </details>
+      </div>
+    </section>
+
+    <section class="tutorial" id="tutorial" aria-labelledby="t-tutorial">
+      <span class="etiqueta">Paso 3</span>
+      <h2 class="seccion" id="t-tutorial">Pega tu firma en Outlook</h2>
+      <p class="intro">Elige tu ordenador y sigue los pasos. Antes, asegúrate de haber pulsado <span class="ui">Copiar mi firma</span>.</p>
+      <div class="pestanas" role="tablist" aria-label="Sistema">
+        <button class="pestana" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="true">Outlook en Windows</button>
+        <button class="pestana" role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="false" tabindex="-1">Outlook para Mac</button>
+      </div>
+
+      <div class="panel" id="panel-win" role="tabpanel" aria-labelledby="tab-win">
+        <ol class="pasos una-columna">
+          <li class="caja paso">
+            <div class="texto"><span class="numero">1</span><h3 class="titulo-tarjeta">Abre la configuración</h3><p class="cuerpo-s">Arriba a la izquierda, pulsa Archivo y después Configuración.</p></div>
+            <div class="cuadro"><img src="https://res.cloudinary.com/dvozjht0e/image/upload/f_auto,q_auto/v1796994203/firma-smartclip/tutorial/win-1.jpg" alt="Menú Archivo de Outlook con la opción Configuración" width="770" height="470" loading="lazy"></div>
+          </li>
+          <li class="caja paso">
+            <div class="texto"><span class="numero">2</span><h3 class="titulo-tarjeta">Entra en Firmas</h3><p class="cuerpo-s">En la ventana de Configuración, pulsa Cuentas y después Firmas.</p></div>
+            <div class="cuadro"><img src="https://res.cloudinary.com/dvozjht0e/image/upload/f_auto,q_auto/v1796994204/firma-smartclip/tutorial/win-2.jpg" alt="Cuentas y Firmas en la configuración de Outlook" width="874" height="443" loading="lazy"></div>
+          </li>
+          <li class="caja paso">
+            <div class="texto"><span class="numero">3</span><h3 class="titulo-tarjeta">Agrega una firma nueva</h3><p class="cuerpo-s">Pulsa el botón azul Agregar firma. Se abrirá la ventana Editar firma.</p></div>
+            <div class="cuadro"><img src="https://res.cloudinary.com/dvozjht0e/image/upload/f_auto,q_auto/v1796994204/firma-smartclip/tutorial/win-3.jpg" alt="Botón Agregar firma en la sección Firmas" width="1559" height="295" loading="lazy"></div>
+          </li>
+          <li class="caja paso">
+            <div class="texto"><span class="numero">4</span><h3 class="titulo-tarjeta">Ponle nombre y pega tu firma</h3><p class="cuerpo-s">Escribe un nombre arriba, por ejemplo Firma Smartclip 2026. Haz clic en el cuadro grande y pega con Ctrl + V.</p></div>
+            <div class="cuadro"><img src="https://res.cloudinary.com/dvozjht0e/image/upload/f_auto,q_auto/v1796994205/firma-smartclip/tutorial/win-4.jpg" alt="Ventana Editar firma con el campo del nombre y el cuadro donde se pega la firma marcados" width="720" height="696" loading="lazy"></div>
+          </li>
+          <li class="caja paso">
+            <div class="texto"><span class="numero">5</span><h3 class="titulo-tarjeta">Márcala por defecto y guarda</h3><p class="cuerpo-s">Marca las dos casillas de Establecer el valor predeterminado y pulsa Guardar.</p></div>
+            <div class="cuadro"><img src="https://res.cloudinary.com/dvozjht0e/image/upload/f_auto,q_auto/v1796994206/firma-smartclip/tutorial/win-5.jpg" alt="Casillas de firma predeterminada y botón Guardar" width="1389" height="316" loading="lazy"></div>
+          </li>
+          <li class="caja paso">
+            <div class="texto"><span class="numero">6</span><h3 class="titulo-tarjeta">Comprueba que sale</h3><p class="cuerpo-s">Cierra la configuración y crea un correo nuevo. Al final debe aparecer tu firma, así:</p></div>
+            <div class="cuadro"><div class="mini"><span class="etiqueta mini-etiqueta">Así debe verse al final del correo</span><div class="hoja"><div id="sigMini" aria-label="Tu firma tal como debe verse en Outlook"></div></div></div></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="panel" id="panel-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+        <p class="aviso"><svg class="ico"><use href="#i-info"/></svg>Los nombres de los menús pueden variar un poco según tu versión de Outlook para Mac.</p>
+        <ol class="pasos">
+          <li class="caja paso">
+            <div class="texto"><span class="numero">1</span><h3 class="titulo-tarjeta">Abre la configuración</h3><p class="cuerpo-s">En la barra de menús de arriba del todo, abre el menú Outlook y elige Configuración.</p></div>
+            <div class="cuadro"><span class="ui">Outlook</span><span class="flecha">&rsaquo;</span><span class="ui">Configuración</span></div>
+          </li>
+          <li class="caja paso">
+            <div class="texto"><span class="numero">2</span><h3 class="titulo-tarjeta">Entra en Firmas</h3><p class="cuerpo-s">En el apartado Correo electrónico, pulsa Firmas.</p></div>
+            <div class="cuadro"><span class="ui">Correo electrónico</span><span class="flecha">&rsaquo;</span><span class="ui">Firmas</span></div>
+          </li>
+          <li class="caja paso">
+            <div class="texto"><span class="numero">3</span><h3 class="titulo-tarjeta">Crea una firma nueva</h3><p class="cuerpo-s">Pulsa el botón + y ponle un nombre, por ejemplo Smartclip.</p></div>
+            <div class="cuadro"><span class="ui">+</span><span class="flecha">&rsaquo;</span><span class="ui">Smartclip</span></div>
+          </li>
+          <li class="caja paso">
+            <div class="texto"><span class="numero">4</span><h3 class="titulo-tarjeta">Pega tu firma</h3><p class="cuerpo-s">Haz clic dentro del cuadro de la firma y pega. Verás el logo, tus datos y los premios.</p></div>
+            <div class="cuadro"><kbd>Cmd</kbd><span class="flecha">+</span><kbd>V</kbd></div>
+          </li>
+          <li class="caja paso">
+            <div class="texto"><span class="numero">5</span><h3 class="titulo-tarjeta">Ponla por defecto</h3><p class="cuerpo-s">En Elegir firma predeterminada, selecciona tu cuenta y elige Smartclip en las dos opciones.</p></div>
+            <div class="cuadro"><span class="ui">Mensajes nuevos: Smartclip</span><span class="ui">Respuestas/reenvíos: Smartclip</span></div>
+          </li>
+          <li class="caja paso">
+            <div class="texto"><span class="numero">6</span><h3 class="titulo-tarjeta">Cierra y comprueba</h3><p class="cuerpo-s">Cierra la ventana de Firmas, se guarda sola. Crea un correo nuevo y verás tu firma al final.</p></div>
+            <div class="cuadro"><span class="ui">Correo nuevo</span><span class="flecha">&rsaquo;</span><span class="ui">Firma al final</span></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="t-faq">
+      <h2 class="seccion" id="t-faq">Si algo no sale bien</h2>
+      <details class="caja">
+        <summary>Al pegar me salen letras y símbolos raros en vez de la firma</summary>
+        <p>Has copiado el código en vez de la firma. Vuelve arriba, pulsa el botón negro Copiar mi firma y pega de nuevo.</p>
+      </details>
+      <details class="caja">
+        <summary>El logo o los premios no se ven</summary>
+        <p>Borra lo pegado, vuelve a pulsar Copiar mi firma y pega otra vez. Si siguen sin verse, avisa a Marketing.</p>
+      </details>
+      <details class="caja">
+        <summary>He cambiado de cargo o de teléfono</summary>
+        <p>Vuelve a esta página, cambia el dato, copia la firma y pégala encima de la antigua en el editor de firmas de Outlook.</p>
+      </details>
+      <details class="caja">
+        <summary>La firma me sale dos veces en las respuestas</summary>
+        <p>Abre el editor de firmas y revisa la opción de firma para respuestas y reenvíos: debe haber una sola firma elegida.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>Smartclip Spain &middot; Grupo Atresmedia</footer>
+</div>
+
+<script>
+const IMAGE_BASE = '';
+const FILES = {
+  logo: 'smartclip-logo-firma.png',
+  phone: 'icon-phone.png',
+  email: 'icon-email.png',
+  web: 'icon-web.png',
+  pin: 'icon-pin.png',
+  badge1: 'ps-awards-mejor-ctv-video-advertising.png',
+  badge2: 'ps-awards-mejor-uso-ctv.png'
+};
+const INLINE = {};
+// Versión pública: las imágenes de la firma se sirven desde la propia web (dirección fija),
+// así Outlook las descarga al pegar. Vista previa: van incrustadas.
+const BASE = IMAGE_BASE || (Object.keys(INLINE).length ? '' : new URL('firma/', document.baseURI).href);
+const URLS = {"logo": "https://res.cloudinary.com/dvozjht0e/image/upload/v1796994199/firma-smartclip/smartclip-logo-firma.png", "phone": "https://res.cloudinary.com/dvozjht0e/image/upload/v1796994199/firma-smartclip/icon-phone.png", "email": "https://res.cloudinary.com/dvozjht0e/image/upload/v1796994200/firma-smartclip/icon-email.png", "web": "https://res.cloudinary.com/dvozjht0e/image/upload/v1796994201/firma-smartclip/icon-web.png", "pin": "https://res.cloudinary.com/dvozjht0e/image/upload/v1796994201/firma-smartclip/icon-pin.png", "badge1": "https://res.cloudinary.com/dvozjht0e/image/upload/v1796994202/firma-smartclip/ps-awards-mejor-ctv-video-advertising.png", "badge2": "https://res.cloudinary.com/dvozjht0e/image/upload/v1796994202/firma-smartclip/ps-awards-mejor-uso-ctv.png"}; // versión publicada: imágenes alojadas en Cloudinary
+const src = (k) => URLS[k] || (BASE ? BASE + FILES[k] : INLINE[k]);
+
+const LINK = '#1A237E', TEXT = '#000000', GRAY = '#515151';
+const SAMPLE = {
+  name: 'Nombre Apellidos',
+  title: 'Cargo',
+  phone: '+34 600 00 00 00',
+  email: 'nombre@smartclipspain.com'
+};
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function row(icon, content, last) {
+  const pb = last ? '0' : '6px';
+  return `<tr><td width="26" style="width:26px;padding:0 0 ${pb} 0;vertical-align:middle;"><img src="${src(icon)}" width="16" height="16" alt="" style="display:block;border:0;width:16px;height:16px;"></td><td style="font-family:Arial, Helvetica, sans-serif;font-size:13px;line-height:18px;color:${TEXT};padding:0 0 ${pb} 0;vertical-align:middle;">${content}</td></tr>`;
+}
+
+function buildSignature(d) {
+  const rows = [];
+  if (d.phone) rows.push(['phone', esc(d.phone)]);
+  rows.push(['email', `<a href="mailto:${esc(d.email)}" style="color:${LINK};text-decoration:underline;">${esc(d.email)}</a>`]);
+  rows.push(['web', `<a href="https://www.smartclipspain.com" style="color:${LINK};text-decoration:underline;">www.smartclipspain.com</a>`]);
+  rows.push(['pin', 'C/ Fuerteventura, 12. 28703 San Sebasti&aacute;n de los Reyes (Madrid)']);
+  const rowsHtml = rows.map((r, i) => row(r[0], r[1], i === rows.length - 1)).join('');
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial, Helvetica, sans-serif;width:560px;">
+<tr><td style="padding:0 0 16px 0;"><img src="${src('logo')}" width="170" alt="Smartclip" style="display:block;border:0;width:170px;height:auto;"></td></tr>
+<tr><td style="font-family:Arial, Helvetica, sans-serif;font-size:17px;line-height:21px;font-weight:bold;color:${TEXT};padding:0 0 2px 0;">${esc(d.name)}</td></tr>
+<tr><td style="font-family:Arial, Helvetica, sans-serif;font-size:13px;line-height:17px;color:${GRAY};padding:0 0 12px 0;">${esc(d.title)}</td></tr>
+<tr><td style="padding:0 0 14px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">${rowsHtml}</table></td></tr>
+<tr><td style="border-top:1px solid #dcdfe4;padding:12px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+<tr><td colspan="2" style="font-family:Arial, Helvetica, sans-serif;font-size:11px;line-height:14px;color:${TEXT};letter-spacing:0.3px;padding:0 0 8px 0;">&#127942; GANADORES PROGRAMMATIC AWARDS 2026 &mdash; PROGRAMMATIC SPAIN</td></tr>
+<tr><td style="padding:0 12px 0 0;"><img src="${src('badge1')}" width="270" alt="Mejor empresa de CTV y/o Video Advertising - Programmatic Awards 2026" style="display:block;border:0;width:270px;height:auto;"></td><td style="padding:0;"><img src="${src('badge2')}" width="270" alt="Mejor uso de CTV - Programmatic Awards 2026" style="display:block;border:0;width:270px;height:auto;"></td></tr>
+</table></td></tr>
+</table>`;
+}
+
+function plainText(d) {
+  return [d.name, d.title, d.phone, d.email, 'www.smartclipspain.com',
+          'C/ Fuerteventura, 12. 28703 San Sebastián de los Reyes (Madrid)'].filter(Boolean).join('\n');
+}
+
+const form = document.getElementById('form');
+const sigEl = document.getElementById('sig');
+const codeEl = document.getElementById('code');
+const statusEl = document.getElementById('status');
+const copyBtn = document.getElementById('copyBtn');
+const copyLabel = copyBtn.querySelector('span');
+const copyIcon = copyBtn.querySelector('use');
+const KEYS = ['name', 'title', 'phone', 'email'];
+const STORE = 'smartclip-firma-v1';
+
+function values() {
+  const v = {};
+  KEYS.forEach((k) => { v[k] = form.elements[k].value.trim().replace(/\s+/g, ' '); });
+  return v;
+}
+
+// Teléfono: se agrupa mientras se escribe, como en el ejemplo (+34 600 00 00 00)
+function formatPhone(raw) {
+  let s = raw.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '');
+  let intl = '', digits = s;
+  if (s.startsWith('+')) {
+    digits = s.slice(1);
+    if (digits.startsWith('34')) { intl = '+34'; digits = digits.slice(2); }
+    else return raw.replace(/[^\d+ ]/g, '').replace(/(?!^)\+/g, '').replace(/ {2,}/g, ' ').trimStart(); // otros países: se respetan sus espacios
+  } else if (digits.startsWith('34') && digits.length > 9) {
+    intl = '+34'; digits = digits.slice(2);
+  }
+  const body = [digits.slice(0, 3), digits.slice(3, 5), digits.slice(5, 7), digits.slice(7, 9), digits.slice(9)]
+    .filter(Boolean).join(' ');
+  return intl ? (body ? intl + ' ' + body : intl) : body;
+}
+// Reescribe el campo sin que el cursor salte al final
+function rewrite(el, next, keep) {
+  const pos = el.selectionStart ?? el.value.length;
+  const before = el.value.slice(0, pos).split('').filter(keep).length;
+  el.value = next;
+  let i = 0, n = 0;
+  while (i < next.length && n < before) { if (keep(next[i])) n++; i++; }
+  try { el.setSelectionRange(i, i); } catch (e) {}
+}
+const phoneEl = form.elements.phone;
+const emailEl = form.elements.email;
+phoneEl.addEventListener('input', () => {
+  const f = formatPhone(phoneEl.value);
+  if (f !== phoneEl.value) rewrite(phoneEl, f, (c) => /[\d+]/.test(c));
+});
+phoneEl.addEventListener('blur', () => {
+  // Un móvil o fijo español de 9 cifras recibe el prefijo internacional
+  const d = phoneEl.value.replace(/\D/g, '');
+  if (!phoneEl.value.trim().startsWith('+') && /^[6789]\d{8}$/.test(d)) phoneEl.value = formatPhone('+34' + d);
+});
+emailEl.addEventListener('input', () => {
+  const v = emailEl.value.toLowerCase().replace(/\s/g, '');
+  if (v !== emailEl.value) rewrite(emailEl, v, (c) => !/\s/.test(c));
+});
+
+let phoneTouched = false;
+form.elements.phone.addEventListener('blur', () => { phoneTouched = true; render(); });
+
+function render() {
+  const v = values();
+  // Mientras un campo esté vacío, la vista previa muestra el ejemplo.
+  // El teléfono es opcional: si lo deja vacío tras pasar por él, la línea desaparece.
+  const shown = {
+    name: v.name || SAMPLE.name,
+    title: v.title || SAMPLE.title,
+    phone: v.phone || (phoneTouched ? '' : SAMPLE.phone),
+    email: v.email || SAMPLE.email
+  };
+  const html = buildSignature(shown);
+  sigEl.innerHTML = html;
+  codeEl.value = html;
+  const mini = document.getElementById('sigMini');
+  if (mini) mini.innerHTML = html;
+  try { localStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {}
+}
+
+function validate() {
+  const v = values();
+  const bad = [];
+  if (!v.name) bad.push('name');
+  if (!v.title) bad.push('title');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) bad.push('email');
+  KEYS.forEach((k) => {
+    const on = bad.includes(k);
+    form.querySelector(`[data-key="${k}"]`).classList.toggle('mal', on);
+    form.elements[k].setAttribute('aria-invalid', on ? 'true' : 'false');
+  });
+  return bad;
+}
+
+function showStatus(icon, html) {
+  statusEl.innerHTML = `<svg class="ico"><use href="#i-${icon}"/></svg><span>${html}</span>`;
+  statusEl.classList.add('visible');
+}
+
+async function copyRich(html, text) {
+  // 1) Copiar la firma ya pintada: es lo que mejor pega en Outlook
+  try {
+    const range = document.createRange();
+    range.selectNode(sigEl.firstElementChild);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    const ok = document.execCommand('copy');
+    sel.removeAllRanges();
+    if (ok) return true;
+  } catch (e) {}
+  // 2) API moderna del portapapeles
+  try {
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([text], { type: 'text/plain' })
+      })]);
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+let resetTimer;
+copyBtn.addEventListener('click', async () => {
+  const bad = validate();
+  if (bad.length) {
+    showStatus('alerta', 'Te falta completar algún dato. Revisa los campos marcados.');
+    form.elements[bad[0]].focus();
+    return;
+  }
+  phoneTouched = true; // nunca copiar el teléfono de ejemplo
+  render();
+  const v = values();
+  const ok = await copyRich(buildSignature(v), plainText(v));
+  if (ok) {
+    copyLabel.textContent = 'Firma copiada';
+    copyIcon.setAttribute('href', '#i-check');
+    showStatus('check', 'Listo. Ahora pégala en Outlook: <a href="#tutorial">ver el paso 3</a>.');
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => { copyLabel.textContent = 'Copiar mi firma'; copyIcon.setAttribute('href', '#i-copiar'); }, 4000);
+  } else {
+    showStatus('alerta', 'Tu navegador no ha dejado copiar. Selecciona la firma con el ratón, cópiala con Ctrl+C (Cmd+C en Mac) y pégala en Outlook.');
+  }
+});
+
+document.getElementById('copyCode').addEventListener('click', async () => {
+  const btn = document.getElementById('copyCode');
+  try { await navigator.clipboard.writeText(codeEl.value); btn.textContent = 'Código copiado'; }
+  catch (e) { codeEl.focus(); codeEl.select(); btn.textContent = 'Seleccionado: pulsa Ctrl+C'; }
+});
+
+form.addEventListener('input', (e) => {
+  render();
+  const f = e.target.closest('.campo');
+  if (f && f.classList.contains('mal')) validate();
+  statusEl.classList.remove('visible');
+});
+form.addEventListener('submit', (e) => e.preventDefault());
+
+// Pestañas del tutorial
+const tabs = [...document.querySelectorAll('.pestana')];
+function selectTab(t) {
+  tabs.forEach((x) => {
+    const on = x === t;
+    x.setAttribute('aria-selected', on);
+    x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      selectTab(n); n.focus();
+    }
+  });
+});
+if (/Mac/i.test(navigator.platform || navigator.userAgent)) selectTab(document.getElementById('tab-mac'));
+
+document.getElementById('logoCabecera').src = src('logo');
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE) || 'null');
+  if (saved) KEYS.forEach((k) => { if (saved[k]) form.elements[k].value = k === 'phone' ? formatPhone(saved[k]) : saved[k]; });
+} catch (e) {}
+render();
+</script>
+</body>
+</html>
